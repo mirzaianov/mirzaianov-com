@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import { motion, type Variants } from 'motion/react';
+import { motion } from "motion/react";
+import type { Variants } from "motion/react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface WordPullUpProps {
   words: string;
@@ -12,22 +13,26 @@ interface WordPullUpProps {
   className?: string;
 }
 
-export default function WordPullUp({
-  words,
-  wrapperFramerProps = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.5,
-      },
+const DEFAULT_WRAPPER_FRAMER_PROPS: Variants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.5,
     },
   },
-  framerProps = {
-    hidden: { y: 20, opacity: 0 },
-    show: { y: 0, opacity: 1 },
-  },
+};
+
+const DEFAULT_FRAMER_PROPS: Variants = {
+  hidden: { y: 20, opacity: 0 },
+  show: { y: 0, opacity: 1 },
+};
+
+export default function WordPullUp({
+  words,
+  wrapperFramerProps = DEFAULT_WRAPPER_FRAMER_PROPS,
+  framerProps = DEFAULT_FRAMER_PROPS,
   className,
 }: WordPullUpProps) {
   return (
@@ -36,17 +41,17 @@ export default function WordPullUp({
       initial="hidden"
       animate="show"
       className={cn(
-        'font-display text-4xl font-bold leading-[5rem] tracking-[-0.02em] drop-shadow-sm',
-        className,
+        "font-display text-4xl leading-[5rem] font-bold tracking-[-0.02em] drop-shadow-sm",
+        className
       )}
     >
-      {words.split(' ').map((word, i) => (
+      {words.split(" ").map((word, i) => (
         <motion.span
           key={i}
           variants={framerProps}
-          style={{ display: 'inline-block', paddingRight: '8px' }}
+          style={{ display: "inline-block", paddingRight: "8px" }}
         >
-          {word === '' ? <span>&nbsp;</span> : word}
+          {word === "" ? <span>&nbsp;</span> : word}
         </motion.span>
       ))}
     </motion.h1>

@@ -1,13 +1,13 @@
-import BlurFade from '@/components/magicui/blur-fade';
+import BlurFade from "@/components/magicui/blur-fade";
 
-type Language = {
+interface Language {
   name: string;
   level: string;
-};
+}
 
-type Props = {
+interface Props {
   languages: readonly Language[];
-};
+}
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -15,15 +15,12 @@ export default function Languages({ languages }: Props) {
   return (
     <BlurFade delay={BLUR_FADE_DELAY * 20}>
       <article className="flex flex-col gap-2">
-        <header className="text-xl font-bold uppercase leading-[1.2]">
+        <header className="text-xl leading-[1.2] font-bold uppercase">
           Languages
         </header>
         <ul className="flex flex-col">
           {languages.map((language) => (
-            <li
-              key={language.name}
-              className="flex items-center gap-1"
-            >
+            <li key={language.name} className="flex items-center gap-1">
               <div className="flex min-w-[62px] items-center gap-[2px]">
                 <p>•</p>
                 <p className="uppercase">{language.name}</p>

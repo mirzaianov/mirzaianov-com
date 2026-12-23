@@ -1,6 +1,5 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -9,9 +8,10 @@ import {
   useSpring,
   useTransform,
   useVelocity,
-} from 'motion/react';
+} from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 interface VelocityScrollProps {
   text: string;
@@ -25,20 +25,21 @@ interface ParallaxProps {
   className?: string;
 }
 
-export const wrap = (min: number, max: number, v: number) => {
+const wrap = (min: number, max: number, v: number) => {
   const rangeSize = max - min;
 
   return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min;
 };
 
-function ParallaxText({
+const ParallaxText = ({
   children,
   baseVelocity = 100,
   className,
-}: ParallaxProps) {
+}: ParallaxProps) => {
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
+
   const smoothVelocity = useSpring(scrollVelocity, {
     damping: 50,
     stiffness: 400,
@@ -54,7 +55,7 @@ function ParallaxText({
 
   useEffect(() => {
     const calculateRepetitions = () => {
-      if (containerRef.current && textRef.current) {
+      if (children.length > 0 && containerRef.current && textRef.current) {
         const containerWidth = containerRef.current.offsetWidth;
         const textWidth = textRef.current.offsetWidth;
         const newRepetitions = Math.ceil(containerWidth / textWidth) + 2;
@@ -65,8 +66,9 @@ function ParallaxText({
 
     calculateRepetitions();
 
-    window.addEventListener('resize', calculateRepetitions);
-    return () => window.removeEventListener('resize', calculateRepetitions);
+    window.addEventListener("resize", calculateRepetitions);
+
+    return () => window.removeEventListener("resize", calculateRepetitions);
   }, [children]);
 
   const x = useTransform(baseX, (v) => `${wrap(-100 / repetitions, 0, v)}%`);
@@ -92,39 +94,28 @@ function ParallaxText({
       className="w-full overflow-hidden whitespace-nowrap"
       ref={containerRef}
     >
-      <motion.div
-        className={cn('inline-block', className)}
-        style={{ x }}
-      >
+      <motion.div className={cn("inline-block", className)} style={{ x }}>
         {Array.from({ length: repetitions }).map((_, i) => (
-          <span
-            key={i}
-            ref={i === 0 ? textRef : null}
-          >
-            {children}{' '}
+          <span key={i} ref={i === 0 ? textRef : null}>
+            {children}{" "}
           </span>
         ))}
       </motion.div>
     </div>
   );
-}
+};
 
-export function VelocityScroll({
+export const VelocityScroll = ({
   text,
   default_velocity = 1,
   className,
-}: VelocityScrollProps) {
-  return (
-    <section className="relative w-full">
-      {/* <ParallaxText baseVelocity={default_velocity} className={className}>
+}: VelocityScrollProps) => (
+  <section className="relative w-full">
+    {/* <ParallaxText baseVelocity={default_velocity} className={className}>
         {text}
       </ParallaxText> */}
-      <ParallaxText
-        baseVelocity={-default_velocity}
-        className={className}
-      >
-        {text}
-      </ParallaxText>
-    </section>
-  );
-}
+    <ParallaxText baseVelocity={-default_velocity} className={className}>
+      {text}
+    </ParallaxText>
+  </section>
+);

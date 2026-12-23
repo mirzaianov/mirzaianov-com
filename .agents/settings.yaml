@@ -1,0 +1,27 @@
+# Local operational policy for mirzaianov-com
+
+r14z_policy_maintenance: automatic_prepare
+
+privacy:
+  never_read_or_commit:
+    - .env
+    - .env.* # except .env.schema
+    - "**/*.kdbx"
+    - "**/*.pem"
+    - "**/*.key"
+    - "**/*secret*"
+    - "**/*credential*"
+    - "**/*password*"
+
+approvals:
+  require_explicit_user_approval:
+    - git_stage
+    - git_commit
+    - git_push
+    - git_merge
+    - git_branch_mutation
+    - browser_verification
+    - host_settings_change
+
+line_endings: lf
+package_manager: pnpm

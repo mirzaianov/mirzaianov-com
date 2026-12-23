@@ -1,40 +1,40 @@
-import fs from 'fs';
-import matter from 'gray-matter';
-import path from 'path';
-import rehypePrettyCode from 'rehype-pretty-code';
-import rehypeStringify from 'rehype-stringify';
-import remarkParse from 'remark-parse';
-import remarkRehype from 'remark-rehype';
-import remarkGfm from 'remark-gfm';
-import { unified } from 'unified';
+import fs from "node:fs";
+import path from "node:path";
+
+import matter from "gray-matter";
+import { rehypePrettyCode } from "rehype-pretty-code";
+import rehypeStringify from "rehype-stringify";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
 
 export const NOTES_DATA = {
-  pageBadge: 'Notes',
-  pageTitle: 'Browse my notes',
+  pageBadge: "Notes",
+  pageTitle: "Browse my notes",
 };
 
-function getMDXFiles(dir: string) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx');
-}
+const getMDXFiles = (dir: string) =>
+  fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
 
-export async function markdownToHTML(markdown: string) {
+const markdownToHTML = async (markdown: string) => {
   const p = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypePrettyCode, {
-      theme: 'andromeeda',
+      theme: "andromeeda",
       keepBackground: false,
     })
     .use(rehypeStringify)
     .process(markdown);
 
   return p.toString();
-}
+};
 
-export async function getPost(slug: string) {
-  const filePath = path.join('content', `${slug}.mdx`);
-  const source = fs.readFileSync(filePath, 'utf-8');
+export const getPost = async (slug: string) => {
+  const filePath = path.join("content", `${slug}.mdx`);
+  const source = fs.readFileSync(filePath, "utf-8");
   const { content: rawContent, data: metadata } = matter(source);
   const content = await markdownToHTML(rawContent);
 
@@ -43,9 +43,9 @@ export async function getPost(slug: string) {
     metadata,
     slug,
   };
-}
+};
 
-async function getAllPosts(dir: string) {
+const getAllPosts = (dir: string) => {
   const mdxFiles = getMDXFiles(dir);
 
   return Promise.all(
@@ -58,10 +58,9 @@ async function getAllPosts(dir: string) {
         slug,
         source,
       };
-    }),
+    })
   );
-}
+};
 
-export async function getNotesPosts() {
-  return getAllPosts(path.join(process.cwd(), 'content'));
-}
+export const getNotesPosts = () =>
+  getAllPosts(path.join(process.cwd(), "content"));

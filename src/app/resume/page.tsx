@@ -1,56 +1,56 @@
-import BlurFade from '@/components/magicui/blur-fade';
-import Link from 'next/link';
-import Info from './info';
-import Contacts from './contacts';
-import About from './about';
-import Skills from './skills';
-import Languages from './languages';
-import Courses from './courses';
-import Education from './education';
-import Experience from './experience';
-import { MAIN_DATA } from '@/data/main-data';
-import { COURSES_DATA } from '@/data/courses-data';
-import { cityToMapsLink } from '@/lib/utils';
+import Link from "next/link";
+
+import BlurFade from "@/components/magicui/blur-fade";
+import { COURSES_DATA } from "@/data/courses-data";
+import { MAIN_DATA } from "@/data/main-data";
+import { cityToMapsLink } from "@/lib/utils";
+
+import About from "./about";
+import Contacts from "./contacts";
+import Courses from "./courses";
+import Education from "./education";
+import Experience from "./experience";
+import Info from "./info";
+import Languages from "./languages";
+import Skills from "./skills";
 
 const BLUR_FADE_DELAY = 0.04;
 
-function Divider({ rate }: { rate: number }) {
-  return (
-    <BlurFade delay={BLUR_FADE_DELAY * rate}>
-      <div className="block min-h-[1px] w-full rounded-sm bg-primary" />
-    </BlurFade>
-  );
-}
+const Divider = ({ rate }: { rate: number }) => (
+  <BlurFade delay={BLUR_FADE_DELAY * rate}>
+    <div className="bg-primary block min-h-[1px] w-full rounded-sm" />
+  </BlurFade>
+);
 
-export default async function ResumePage() {
+export default function ResumePage() {
   return (
     <main id="resume">
       <div className="w-full space-y-12 pb-12">
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <section className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+              <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                 {MAIN_DATA.resume.pageBadge}
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                 {MAIN_DATA.resume.pageTitle}
               </h2>
-              <p className="text-balance text-muted-foreground md:text-xl/relaxed xl:text-xl/relaxed">
+              <p className="text-muted-foreground text-balance md:text-xl/relaxed xl:text-xl/relaxed">
                 I thoroughly analysed my strengths and weaknesses and
                 transformed those into an elegant and eye-catching CV. Get
-                acquainted here or immediately{' '}
+                acquainted here or immediately{" "}
                 <Link
                   rel="noopener noreferrer"
                   target="_blank"
                   href={
                     MAIN_DATA.resume.links.find(
-                      (link) => link.type === 'Download',
-                    )?.href || '#'
+                      (link) => link.type === "Download"
+                    )?.href || "#"
                   }
                   className="text-gray-900 underline dark:text-white"
                 >
                   download
-                </Link>{' '}
+                </Link>{" "}
                 it in PDF (EN, A4).
               </p>
             </div>
@@ -58,8 +58,8 @@ export default async function ResumePage() {
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 10}>
           <section className="flex justify-center text-xs leading-[1.2]">
-            <div className="relative flex w-10/12 min-w-[325px] max-w-sm flex-col rounded-lg shadow-[5px_5px_0px_0px] outline outline-1 outline-primary sm:w-full sm:max-w-full sm:flex-row lg:h-[1122px] lg:min-w-[794px]">
-              <article className="flex flex-col justify-between gap-4 rounded-t-lg bg-secondary p-6 pt-[18px] sm:w-5/12 sm:rounded-l-lg lg:w-[325px]">
+            <div className="outline-primary relative flex w-10/12 max-w-sm min-w-[325px] flex-col rounded-lg shadow-[5px_5px_0px_0px] outline outline-1 sm:w-full sm:max-w-full sm:flex-row lg:h-[1122px] lg:min-w-[794px]">
+              <article className="bg-secondary flex flex-col justify-between gap-4 rounded-t-lg p-6 pt-[18px] sm:w-5/12 sm:rounded-l-lg lg:w-[325px]">
                 <Info
                   name={MAIN_DATA.name}
                   role={MAIN_DATA.role}

@@ -3,17 +3,16 @@
   "version": "1.2.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
-  "engines": {
-    "node": ">=26.15.0",
-    "pnpm": ">=12.29.0"
-  },
   "scripts": {
     "preinstall": "node scripts/ensure-pnpm.js",
     "dev": "varlock run -- next dev -H 0.0.0.0 -p 3000",
     "build": "pnpm typecheck && next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check:unused": "knip",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm check:unused",
     "preview": "next start",
     "start": "next start",
     "prepare": "node .husky/install.mjs"
@@ -24,7 +23,6 @@
     "@radix-ui/react-separator": "^1.2.3",
     "@radix-ui/react-slot": "^1.5.3",
     "@radix-ui/react-tooltip": "^1.4.4",
-    "@types/mdx": "^2.0.14",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -50,7 +48,6 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^26.6.12",
@@ -58,18 +55,19 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@varlock/keepass-plugin": "^2.0.5",
-    "eslint": "^10.17.0",
-    "eslint-config-next": "16.5.2",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.15.0",
     "husky": "^9.1.7",
+    "knip": "6.56.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "postcss": "^8.5.35",
-    "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.76.0",
+    "ultracite": "8.3.2",
     "varlock": "^1.26.0"
-  }
+  },
+  "engines": {
+    "node": ">=26.15.0",
+    "pnpm": ">=12.29.0"
+  },
+  "packageManager": "pnpm@12.29.0"
 }
