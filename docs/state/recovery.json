@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "revision": 2,
+  "owner": "chat-mir54",
+  "turn_id": "turn-adopt-2",
+  "checkout": {
+    "git": true,
+    "branch": "chore/MIR-54-dependabot",
+    "head": "f7139028453bc974995fc90a6a1b9f7ebca18cb4"
+  },
+  "input_fingerprint": {
+    "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "remaining": [
+      "Review diff and commit with user approval",
+      "Update GitHub branch rulesets for main/develop to require branch-policy check"
+    ],
+    "completed": [
+      "Created AGENTS.md, .agents/settings.yaml, docs/README.md, docs/product/*, docs/architecture/overview.md, docs/state/recovery*.json",
+      "Adopted branch-policy preset (scripts/branch-policy.py, .github/workflows/branch-policy.yml, 4 native hosted hooks) and removed validate-branch-flow.yml",
+      "Migrated ESLint/Prettier to Oxlint/Oxfmt/Ultracite (with Anti Slop) + Knip, cleaned dead code/exports, verified pnpm check and pnpm build",
+      "Configured .agents/r14z-policy.json and recorded baseline (state: unchanged)"
+    ],
+    "goal": "Adopt R14Z project state, startup policy maintenance, branch-policy preset, and Oxlint/Oxfmt/Ultracite/Knip quality baseline",
+    "next_action": "Await user review/commit approval on chore/MIR-54-dependabot"
+  },
+  "verification": [
+    {
+      "result": "exit 0 (typecheck, oxlint --deny-warnings, oxfmt --check, knip)",
+      "fingerprint": {
+        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ]
+      },
+      "command": "pnpm check"
+    },
+    {
+      "result": "exit 0 (Next.js 16.5.2 Turbopack, 8 static routes)",
+      "fingerprint": {
+        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ]
+      },
+      "command": "pnpm build"
+    },
+    {
+      "result": "exit 0 (state=unchanged, installed_copy_matches_source=true)",
+      "fingerprint": {
+        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "scope": "git:project-inputs",
+        "excluded": [
+          "docs/state/recovery.json",
+          "docs/state/recovery.previous.json",
+          "docs/tasks/**",
+          "private-config-and-key-paths",
+          "generated-and-runtime-directories"
+        ]
+      },
+      "command": "policy-drift.py check"
+    }
+  ]
+}

@@ -1,15 +1,12 @@
-'use client';
+"use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  type Variants,
-} from 'motion/react';
-import { useRef } from 'react';
+import { AnimatePresence, motion, useInView } from "motion/react";
+import type { Variants } from "motion/react";
+import { useRef } from "react";
 
 type InViewOptions = Parameters<typeof useInView>[1];
-type InViewMargin = NonNullable<InViewOptions>['margin'];
+
+type InViewMargin = NonNullable<InViewOptions>["margin"];
 
 interface BlurFadeProps {
   children: React.ReactNode;
@@ -25,6 +22,7 @@ interface BlurFadeProps {
   inViewMargin?: InViewMargin;
   blur?: string;
 }
+
 const BlurFade = ({
   children,
   className,
@@ -33,16 +31,18 @@ const BlurFade = ({
   delay = 0,
   yOffset = 6,
   inView = false,
-  inViewMargin = '-50px',
-  blur = '6px',
+  inViewMargin = "-50px",
+  blur = "6px",
 }: BlurFadeProps) => {
   const ref = useRef(null);
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
   const isInView = !inView || inViewResult;
+
   const defaultVariants: Variants = {
     hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
     visible: { y: 0, opacity: 1, filter: `blur(0px)` },
   };
+
   const combinedVariants = variant || defaultVariants;
 
   return (
@@ -50,13 +50,13 @@ const BlurFade = ({
       <motion.div
         ref={ref}
         initial="hidden"
-        animate={isInView ? 'visible' : 'hidden'}
+        animate={isInView ? "visible" : "hidden"}
         exit="hidden"
         variants={combinedVariants}
         transition={{
           delay: 0.04 + delay,
           duration,
-          ease: 'easeOut',
+          ease: "easeOut",
         }}
         className={className}
       >

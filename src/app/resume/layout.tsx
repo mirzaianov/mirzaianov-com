@@ -1,5 +1,6 @@
-import { MAIN_DATA } from '@/data/main-data';
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+
+import { MAIN_DATA } from "@/data/main-data";
 
 export const metadata: Metadata = {
   title: {
@@ -13,5 +14,5 @@ export default function ResumeLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return children;
 }

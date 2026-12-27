@@ -1,17 +1,18 @@
-import { getPost } from '@/data/notes-data';
-import { MAIN_DATA } from '@/data/main-data';
-import { formatDate } from '@/lib/utils';
-import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
-import BlurFade from '@/components/magicui/blur-fade';
-import BackButton from '@/components/back-button';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import BackButton from "@/components/back-button";
+import BlurFade from "@/components/magicui/blur-fade";
+import { Button } from "@/components/ui/button";
+import { MAIN_DATA } from "@/data/main-data";
+import { getPost } from "@/data/notes-data";
+import { formatDate } from "@/lib/utils";
 
 const BLUR_FADE_DELAY = 0.04;
 
-export const dynamic = 'force-static';
+export const dynamic = "force-static";
 
 export default async function Notes({
   params,
@@ -32,10 +33,12 @@ export default async function Notes({
       <script
         type="application/ld+json"
         suppressHydrationWarning
+        // Static build-time JSON-LD metadata serialized from repository frontmatter.
+        // oxlint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'NotesPosting',
+            "@context": "https://schema.org",
+            "@type": "NotesPosting",
             headline: note.metadata.title,
             datePublished: note.metadata.publishedAt,
             description: note.metadata.summary,
@@ -51,9 +54,9 @@ export default async function Notes({
             <div className="space-y-2">
               {note.metadata.tags && note.metadata.tags.length > 0 ? (
                 <ul className="flex flex-wrap justify-center gap-1">
-                  {note.metadata.tags.split(', ').map((tag: string) => (
+                  {note.metadata.tags.split(", ").map((tag: string) => (
                     <li
-                      className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background"
+                      className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm"
                       key={tag}
                     >
                       {tag}
@@ -61,15 +64,15 @@ export default async function Notes({
                   ))}
                 </ul>
               ) : (
-                <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+                <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                   Note
                 </div>
               )}
-              <h2 className="text-balance text-3xl font-bold tracking-tighter sm:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tighter text-balance sm:text-5xl">
                 {note.metadata.title}
               </h2>
               {note.metadata.author && (
-                <h3 className="text-balance text-2xl/relaxed font-bold tracking-tighter sm:text-3xl/relaxed">
+                <h3 className="text-2xl/relaxed font-bold tracking-tighter text-balance sm:text-3xl/relaxed">
                   by {note.metadata.author}
                 </h3>
               )}
@@ -83,7 +86,9 @@ export default async function Notes({
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 15}>
           <article
-            className="scrollable-table prose text-sm dark:prose-invert prose-pre:text-muted-foreground dark:prose-pre:bg-secondary sm:text-base"
+            className="scrollable-table prose dark:prose-invert prose-pre:text-muted-foreground dark:prose-pre:bg-secondary text-sm sm:text-base"
+            // Static build-time HTML compiled from repository-owned MDX notes.
+            // oxlint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{ __html: note.source }}
           />
         </BlurFade>
