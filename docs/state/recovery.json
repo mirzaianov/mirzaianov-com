@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "revision": 2,
-  "owner": "chat-mir54",
-  "turn_id": "turn-adopt-2",
+  "revision": 11,
+  "owner": "chat-parser-alerts",
+  "turn_id": "turn-publish",
   "checkout": {
     "git": true,
-    "branch": "chore/MIR-54-dependabot",
-    "head": "f7139028453bc974995fc90a6a1b9f7ebca18cb4"
+    "branch": "bugfix/selector-parser",
+    "head": "edc0c68d71d3c528b444b0e79a87979f19e9cbda"
   },
   "input_fingerprint": {
-    "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+    "digest": "df2d6507a907ba49e13978df3128b0e9cc17d37901b66c1f6560f19afd73314a",
     "scope": "git:project-inputs",
     "excluded": [
       "docs/state/recovery.json",
@@ -20,24 +20,22 @@
     ]
   },
   "inline": {
-    "remaining": [
-      "Review diff and commit with user approval",
-      "Update GitHub branch rulesets for main/develop to require branch-policy check"
-    ],
+    "goal": "Fix Dependabot alerts 136 and 137 for postcss-selector-parser",
     "completed": [
-      "Created AGENTS.md, .agents/settings.yaml, docs/README.md, docs/product/*, docs/architecture/overview.md, docs/state/recovery*.json",
-      "Adopted branch-policy preset (scripts/branch-policy.py, .github/workflows/branch-policy.yml, 4 native hosted hooks) and removed validate-branch-flow.yml",
-      "Migrated ESLint/Prettier to Oxlint/Oxfmt/Ultracite (with Anti Slop) + Knip, cleaned dead code/exports, verified pnpm check and pnpm build",
-      "Configured .agents/r14z-policy.json and recorded baseline (state: unchanged)"
+      "Scoped the parser override to Tailwind Typography and regenerated the lockfile; pnpm supply-chain checks passed",
+      "Frozen install resolved only 6.1.6; pnpm audit found no known vulnerabilities. The override does not change release-age policy.",
+      "Reviewed the workspace hash update; policy drift is unchanged and all four native hook events are registered.",
+      "Verified the dependency fix and created bugfix/selector-parser from develop."
     ],
-    "goal": "Adopt R14Z project state, startup policy maintenance, branch-policy preset, and Oxlint/Oxfmt/Ultracite/Knip quality baseline",
-    "next_action": "Await user review/commit approval on chore/MIR-54-dependabot"
+    "remaining": [],
+    "next_action": "Await review before integration"
   },
   "verification": [
     {
-      "result": "exit 0 (typecheck, oxlint --deny-warnings, oxfmt --check, knip)",
+      "command": "pnpm audit",
+      "result": "exit 0",
       "fingerprint": {
-        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "digest": "df2d6507a907ba49e13978df3128b0e9cc17d37901b66c1f6560f19afd73314a",
         "scope": "git:project-inputs",
         "excluded": [
           "docs/state/recovery.json",
@@ -46,13 +44,13 @@
           "private-config-and-key-paths",
           "generated-and-runtime-directories"
         ]
-      },
-      "command": "pnpm check"
+      }
     },
     {
-      "result": "exit 0 (Next.js 16.5.2 Turbopack, 8 static routes)",
+      "command": "pnpm check",
+      "result": "exit 0",
       "fingerprint": {
-        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "digest": "df2d6507a907ba49e13978df3128b0e9cc17d37901b66c1f6560f19afd73314a",
         "scope": "git:project-inputs",
         "excluded": [
           "docs/state/recovery.json",
@@ -61,13 +59,13 @@
           "private-config-and-key-paths",
           "generated-and-runtime-directories"
         ]
-      },
-      "command": "pnpm build"
+      }
     },
     {
-      "result": "exit 0 (state=unchanged, installed_copy_matches_source=true)",
+      "command": "pnpm build",
+      "result": "exit 0",
       "fingerprint": {
-        "digest": "3546d1ca46d29d8cabec3dc2a1a23462b61ee5473a947190dadbd971f5ee24c7",
+        "digest": "df2d6507a907ba49e13978df3128b0e9cc17d37901b66c1f6560f19afd73314a",
         "scope": "git:project-inputs",
         "excluded": [
           "docs/state/recovery.json",
@@ -76,8 +74,7 @@
           "private-config-and-key-paths",
           "generated-and-runtime-directories"
         ]
-      },
-      "command": "policy-drift.py check"
+      }
     }
   ]
 }
