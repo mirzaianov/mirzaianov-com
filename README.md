@@ -31,15 +31,11 @@
   pnpm install
 ```
 
-### TypeScript and ESLint
+### TypeScript, Oxlint, Oxfmt, and Knip
 
-`pnpm typecheck` uses TypeScript 7 through the `@typescript/native` alias.
-The `typescript` alias supplies Microsoft's TypeScript 6 compatibility API for
-Next.js and typescript-eslint. `pnpm build` runs the TypeScript 7 check before
-Next.js builds and performs its own compatibility-API type check.
+`pnpm typecheck` uses TypeScript 7 through the `@typescript/native` alias. The `typescript` alias supplies Microsoft's TypeScript 6 compatibility API for Next.js. `pnpm build` runs the TypeScript 7 check before Next.js builds and performs its own compatibility-API type check.
 
-ESLint 10 retains Next.js's rules through `@eslint/compat`; the matching peer
-exceptions are scoped to the three legacy plugins in `pnpm-workspace.yaml`.
+`pnpm lint` runs Oxlint (`oxlint --deny-warnings`) with Ultracite's `core`, `react`, `next`, and `anti-slop` presets. `pnpm format` and `pnpm format:check` run Oxfmt with Ultracite's preset and LF line endings. `pnpm check:unused` runs Knip. `pnpm check` runs `typecheck`, `lint`, `format:check`, and `check:unused`.
 
 ### Run in the development mode
 

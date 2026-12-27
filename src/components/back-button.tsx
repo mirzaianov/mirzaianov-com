@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
 
 export default function BackButton() {
   const router = useRouter();
@@ -11,7 +12,7 @@ export default function BackButton() {
     <Button
       onClick={() => router.back()}
       variant="secondary"
-      className="group gap-2 transition-all duration-300 hover:scale-105 hover:bg-primary/10 sm:text-base sm:leading-[1.2]"
+      className="group hover:bg-primary/10 gap-2 transition-all duration-300 hover:scale-105 sm:text-base sm:leading-[1.2]"
     >
       <ArrowLeft
         size={16}

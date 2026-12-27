@@ -1,21 +1,22 @@
-import Link from 'next/link';
-import Markdown from 'react-markdown';
-import BlurFade from '@/components/magicui/blur-fade';
-import BlurFadeText from '@/components/magicui/blur-fade-text';
-import WordPullUp from '@/components/magicui/word-pull-up';
-import SparklesText from '@/components/magicui/sparkles-text';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import rehypeExternalLinks from 'rehype-external-links';
-import CoursesList from '@/components/courses-list';
-import ProjectsList from '@/components/projects-list';
-import NotesList from '@/components/notes-list';
-import { ProjectCard } from '@/components/project-card';
-import { ResumeCard } from '@/components/resume-card';
-import { Badge } from '@/components/ui/badge';
-import { MAIN_DATA } from '@/data/main-data';
-import { PROJECTS_DATA } from '@/data/projects-data';
-import { COURSES_DATA } from '@/data/courses-data';
-import { getNotesPosts, NOTES_DATA } from '@/data/notes-data';
+import Link from "next/link";
+import Markdown from "react-markdown";
+import rehypeExternalLinks from "rehype-external-links";
+
+import CoursesList from "@/components/courses-list";
+import BlurFade from "@/components/magicui/blur-fade";
+import BlurFadeText from "@/components/magicui/blur-fade-text";
+import SparklesText from "@/components/magicui/sparkles-text";
+import WordPullUp from "@/components/magicui/word-pull-up";
+import NotesList from "@/components/notes-list";
+import { ProjectCard } from "@/components/project-card";
+import ProjectsList from "@/components/projects-list";
+import { ResumeCard } from "@/components/resume-card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { COURSES_DATA } from "@/data/courses-data";
+import { MAIN_DATA } from "@/data/main-data";
+import { getNotesPosts, NOTES_DATA } from "@/data/notes-data";
+import { PROJECTS_DATA } from "@/data/projects-data";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -31,7 +32,7 @@ export default async function Page() {
             <div className="flex flex-1 flex-col space-y-1.5">
               <WordPullUp
                 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                words={`Hi, I'm ${MAIN_DATA.name.split(' ')[0]}`}
+                words={`Hi, I'm ${MAIN_DATA.name.split(" ")[0]}`}
               />
               <BlurFadeText
                 className="max-w-[600px] text-balance md:text-xl"
@@ -41,10 +42,7 @@ export default async function Page() {
             </div>
             <BlurFade delay={BLUR_FADE_DELAY}>
               <Avatar className="size-28 bg-white">
-                <AvatarImage
-                  alt={MAIN_DATA.name}
-                  src={MAIN_DATA.avatarUrl}
-                />
+                <AvatarImage alt={MAIN_DATA.name} src={MAIN_DATA.avatarUrl} />
                 <AvatarFallback>{MAIN_DATA.initials}</AvatarFallback>
               </Avatar>
             </BlurFade>
@@ -58,9 +56,9 @@ export default async function Page() {
           <h2 className="text-xl font-bold">About</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <div className="prose max-w-full text-pretty font-sans text-base text-muted-foreground dark:prose-invert">
+          <div className="prose text-muted-foreground dark:prose-invert max-w-full font-sans text-base text-pretty">
             <Markdown
-              rehypePlugins={[[rehypeExternalLinks, { target: '_blank' }]]}
+              rehypePlugins={[[rehypeExternalLinks, { target: "_blank" }]]}
             >
               {MAIN_DATA.summary}
             </Markdown>
@@ -85,7 +83,7 @@ export default async function Page() {
                 altText={work.company}
                 title={work.company}
                 subtitle={work.title}
-                period={`${work.start} - ${work.end || 'Present'}`}
+                period={`${work.start} - ${work.end || "Present"}`}
                 description={work.description}
               />
             </BlurFade>
@@ -100,10 +98,7 @@ export default async function Page() {
             <h2 className="text-xl font-bold">Education</h2>
           </BlurFade>
           {MAIN_DATA.education.map((school, id) => (
-            <BlurFade
-              key={school.name}
-              delay={BLUR_FADE_DELAY * 8 + id * 0.05}
-            >
+            <BlurFade key={school.name} delay={BLUR_FADE_DELAY * 8 + id * 0.05}>
               <ResumeCard
                 key={school.name}
                 logoUrl={school.logoUrl}
@@ -125,10 +120,7 @@ export default async function Page() {
           </BlurFade>
           <div className="flex flex-wrap gap-1">
             {MAIN_DATA.skills.map((skill, id) => (
-              <BlurFade
-                key={skill}
-                delay={BLUR_FADE_DELAY * 10 + id * 0.05}
-              >
+              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
                 <Badge key={skill}>{skill}</Badge>
               </BlurFade>
             ))}
@@ -142,35 +134,35 @@ export default async function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+                <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                   {MAIN_DATA.resume.pageBadge}
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   {MAIN_DATA.resume.pageTitle}
                 </h2>
-                <p className="text-balance text-muted-foreground md:text-xl/relaxed xl:text-xl/relaxed">
+                <p className="text-muted-foreground text-balance md:text-xl/relaxed xl:text-xl/relaxed">
                   I thoroughly analysed my strengths and weaknesses and
                   transformed those into an elegant and eye-catching CV. Get
-                  acquainted{' '}
+                  acquainted{" "}
                   <Link
                     href="/resume"
                     className="text-gray-900 underline dark:text-white"
                   >
                     online
-                  </Link>{' '}
-                  or immediately{' '}
+                  </Link>{" "}
+                  or immediately{" "}
                   <Link
                     rel="noopener noreferrer"
                     target="_blank"
                     href={
                       MAIN_DATA.resume.links.find(
-                        (link) => link.type === 'Download',
-                      )?.href || '#'
+                        (link) => link.type === "Download"
+                      )?.href || "#"
                     }
                     className="text-gray-900 underline dark:text-white"
                   >
                     download
-                  </Link>{' '}
+                  </Link>{" "}
                   it in PDF (EN, A4).
                 </p>
               </div>
@@ -184,7 +176,7 @@ export default async function Page() {
                 title={MAIN_DATA.name}
                 description={MAIN_DATA.role}
                 dates=""
-                tags={['Next', 'Typescript', 'Tailwind', 'Shadcn/UI']}
+                tags={["Next", "Typescript", "Tailwind", "Shadcn/UI"]}
                 video={MAIN_DATA.resume.video}
                 links={MAIN_DATA.resume.links}
                 self={MAIN_DATA.resume.self}
@@ -200,15 +192,15 @@ export default async function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+                <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                   {PROJECTS_DATA.pageBadge}
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   {PROJECTS_DATA.pageTitle}
                 </h2>
-                <p className="text-balance text-muted-foreground md:text-xl/relaxed xl:text-xl/relaxed">
+                <p className="text-muted-foreground text-balance md:text-xl/relaxed xl:text-xl/relaxed">
                   I have worked on a variety of projects, from simple websites
-                  to complex web applications. Check out{' '}
+                  to complex web applications. Check out{" "}
                   <Link
                     href="/projects"
                     className="text-gray-900 underline dark:text-white"
@@ -218,7 +210,7 @@ export default async function Page() {
                         .length
                     }
                     + cases
-                  </Link>{' '}
+                  </Link>{" "}
                   in my portfolio.
                 </p>
               </div>
@@ -234,22 +226,22 @@ export default async function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+                <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                   {COURSES_DATA.pageBadge}
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   {COURSES_DATA.pageTitle}
                 </h2>
-                <p className="text-pretty text-muted-foreground md:text-xl/relaxed xl:text-xl/relaxed">
+                <p className="text-muted-foreground text-pretty md:text-xl/relaxed xl:text-xl/relaxed">
                   To boost professional growth and broaden horizons, I attend
-                  online classes. Discover{' '}
+                  online classes. Discover{" "}
                   <Link
                     href="/courses"
                     className="text-gray-900 underline dark:text-white"
                   >
                     {COURSES_DATA.list.filter((course) => course.active).length}
                     + first-rate courses
-                  </Link>{' '}
+                  </Link>{" "}
                   that I have accomplished.
                 </p>
               </div>
@@ -265,21 +257,21 @@ export default async function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+                <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                   {NOTES_DATA.pageBadge}
                 </div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                   {NOTES_DATA.pageTitle}
                 </h2>
-                <p className="text-balance text-muted-foreground md:text-xl/relaxed xl:text-xl/relaxed">
+                <p className="text-muted-foreground text-balance md:text-xl/relaxed xl:text-xl/relaxed">
                   I study a lot and usually save a bunch of notes that I would
-                  enjoy sharing. Glance at{' '}
+                  enjoy sharing. Glance at{" "}
                   <Link
                     href="/notes"
                     className="text-gray-900 underline dark:text-white"
                   >
                     {notes.length}+ notes
-                  </Link>{' '}
+                  </Link>{" "}
                   in my collection.
                 </p>
               </div>
@@ -294,16 +286,16 @@ export default async function Page() {
         <div className="grid w-full items-center justify-center gap-4 px-4 py-12 text-center md:px-6">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
             <div className="space-y-3">
-              <div className="inline-block rounded-lg bg-foreground px-3 py-1 text-sm text-background">
+              <div className="bg-foreground text-background inline-block rounded-lg px-3 py-1 text-sm">
                 {MAIN_DATA.contact.pageBadge}
               </div>
               <SparklesText
                 className="text-3xl font-bold tracking-tighter sm:text-5xl"
                 text={MAIN_DATA.contact.pageTitle}
               />
-              <p className="mx-auto max-w-[600px] text-balance text-muted-foreground md:text-xl/relaxed lg:text-xl/relaxed">
+              <p className="text-muted-foreground mx-auto max-w-[600px] text-balance md:text-xl/relaxed lg:text-xl/relaxed">
                 Have an offer or want to chat? I am always open to new
-                challenges. Just shoot me a dm{' '}
+                challenges. Just shoot me a dm{" "}
                 <Link
                   href={MAIN_DATA.contact.social.Telegram.url}
                   rel="noopener noreferrer"
@@ -311,7 +303,7 @@ export default async function Page() {
                   className="text-gray-900 underline dark:text-white"
                 >
                   with a direct question on Telegram
-                </Link>{' '}
+                </Link>{" "}
                 and I will respond as soon as possible.
               </p>
             </div>

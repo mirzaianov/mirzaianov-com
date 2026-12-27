@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "owner": "chat-mir54",
+  "turn_id": "turn-adopt-1",
+  "checkout": {
+    "git": true,
+    "branch": "chore/MIR-54-dependabot",
+    "head": "f7139028453bc974995fc90a6a1b9f7ebca18cb4"
+  },
+  "input_fingerprint": {
+    "digest": "364757cb74d1e7ea5a6389b16268c43c572ed0001f823cdb8bdb5b1dcf822208",
+    "scope": "git:project-inputs",
+    "excluded": [
+      "docs/state/recovery.json",
+      "docs/state/recovery.previous.json",
+      "docs/tasks/**",
+      "private-config-and-key-paths",
+      "generated-and-runtime-directories"
+    ]
+  },
+  "inline": {
+    "next_action": "Copy branch-policy assets, install hosted native hooks, and verify git hook list",
+    "goal": "Adopt R14Z project state, startup policy maintenance, branch-policy preset, and Oxlint/Oxfmt/Ultracite/Knip quality baseline",
+    "completed": [
+      "Created AGENTS.md, .agents/settings.yaml, docs/README.md, docs/product/*, docs/architecture/overview.md"
+    ],
+    "remaining": [
+      "Adopt branch-policy preset and native hooks",
+      "Migrate ESLint/Prettier to Oxlint/Oxfmt/Ultracite and add Knip",
+      "Configure .agents/r14z-policy.json and record baseline",
+      "Verify check, build, hook probes, and policy-drift"
+    ]
+  }
+}
